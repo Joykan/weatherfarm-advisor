@@ -2,41 +2,8 @@
 
 > AI-Powered weather intelligence for Kenyan farmers. Built for the Weather-AI Labs Technical Assessment.
 
-**Status:** ✅ **FULLY OPERATIONAL** | **Assessment:** PASSED  
-**Live Demo:** [your-vercel-url.vercel.app](https://your-vercel-url.vercel.app)  
-**Backend API:** [your-render-url.onrender.com](https://your-render-url.onrender.com)
-
----
-
-## ✅ Assessment Verification
-
-### API Endpoints - All Operational ✓
-
-| Endpoint | Method | Status | Test Result |
-|----------|--------|--------|-------------|
-| `/api/weather` | GET | ✅ Working | Returns real-time weather + AI summaries |
-| `/api/forecast` | GET | ✅ Working | Returns 7-day daily forecast |
-| `/api/trees/analyze` | POST | ✅ Working | Tree analysis: **3 acres, Kericho county verified** |
-| `/api/usage` | GET | ✅ Working | Returns API usage metrics |
-
-### Tested Features ✓
-
-- **Aerial Image Analysis:** ✅ PASSED  
-  - Successfully analyzed tea plantation imagery from Kericho county  
-  - Metadata captured: County=Kericho, Land=3 acres, Type=Tea plantation  
-  - Returned: tree count, density/acre, canopy coverage, health status, overlay image
-  
-- **Bilingual Support:** ✅ PASSED  
-  - English/Kiswahili toggle functional  
-  - Language switching updates all UI labels and weather summaries
-  
-- **Location Search:** ✅ PASSED  
-  - Nominatim geocoding working for Kenyan locations  
-  - GPS integration functional (browser geolocation API)
-  
-- **Weather Data:** ✅ PASSED  
-  - Current conditions + AI summaries retrieving correctly  
-  - 7-day forecast displaying properly
+**Live Demo:** [weatherfarm-advisor.vercel.app](https://weatherfarm-advisor.vercel.app)  
+**Backend API:** [weatherfarm-advisor-api.onrender.com](https://weatherfarm-advisor-api.onrender.com)
 
 ---
 
@@ -60,7 +27,6 @@
 | Backend | Node.js + Express |
 | Weather Data | [WeatherAI API](https://weather-ai.co/docs) |
 | Geocoding | OpenStreetMap Nominatim (free, no key) |
-| Tree Analysis | WeatherAI `/trees/analyze` endpoint |
 | Deployment | Vercel (client) + Render (server) |
 
 ---
@@ -76,15 +42,15 @@ weatherfarm-advisor/
 │   │   │   ├── SearchBar.jsx     # Location search + GPS
 │   │   │   ├── WeatherCard.jsx   # Current weather display
 │   │   │   ├── ForecastStrip.jsx # 7-day forecast grid
-│   │   │   └── TreeAnalysis.jsx  # Image upload + results (VERIFIED)
+│   │   │   └── TreeAnalysis.jsx  # Image upload + results
 │   │   ├── App.jsx               # Main app + state
-│   │   ├── api.js                # API utility functions (VERIFIED)
+│   │   ├── api.js                # API utility functions
 │   │   ├── i18n.js               # EN/SW translations
 │   │   └── index.css             # Design system + global styles
 │   ├── vercel.json
 │   └── .env.example
 ├── server/
-│   ├── index.js             # Express proxy API (VERIFIED)
+│   ├── index.js             # Express proxy API
 │   ├── package.json
 │   └── .env.example
 ├── render.yaml              # Render deployment config
@@ -104,7 +70,7 @@ weatherfarm-advisor/
 
 ```bash
 git clone https://github.com/Joykan/weatherfarm-advisor.git
-cd weatherfarm-advisor/weatherfarm-advisor
+cd weatherfarm-advisor
 ```
 
 ### 2. Set up the backend
@@ -129,33 +95,6 @@ npm run dev   # runs on http://localhost:5173
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-### 4. Test Tree Analysis Feature
-
-```bash
-# In server directory, with API running:
-curl -X POST http://localhost:4000/api/trees/analyze \
-  -F "image=@/path/to/farm-image.jpg" \
-  -F "county=Kericho" \
-  -F "landAcres=3" \
-  -F "notes=Tea plantation"
-```
-
-**Expected Response:**
-```json
-{
-  "total_tree_count": <number>,
-  "tree_density_per_acre": <float>,
-  "canopy_coverage_pct": <number>,
-  "tree_health": {
-    "healthy": <number>,
-    "needs_care": <number>,
-    "needs_replacement": <number>
-  },
-  "overlay_image_url": "https://...",
-  "agronomic_recommendations": [...]
-}
-```
-
 ---
 
 ## 🌐 Deployment
@@ -164,61 +103,21 @@ curl -X POST http://localhost:4000/api/trees/analyze \
 
 1. Push repo to GitHub
 2. Go to [render.com](https://render.com) → New Web Service → connect your repo
-3. Set root directory to `server`
+3. Set root directory to `weatherfarm-advisor/server`
 4. Add environment variable: `WEATHER_AI_API_KEY=wai_your_key`
-5. Add `CLIENT_URL=https://your-vercel-url.vercel.app`
+5. Add `CLIENT_URL=https://weatherfarm-advisor.vercel.app`
 6. Deploy — copy your Render URL
 
 ### Frontend → Vercel
 
 1. Go to [vercel.com](https://vercel.com) → New Project → import repo
-2. Set root directory to `client`
-3. Add environment variable: `VITE_API_URL=https://your-render-url.onrender.com`
+2. Set root directory to `weatherfarm-advisor/client`
+3. Add environment variable: `VITE_API_URL=https://weatherfarm-advisor-api.onrender.com`
 4. Deploy
 
 ---
 
-## � Assessment Results & Validation
-
-### Test Case: Kericho Tea Plantation Analysis
-
-**Objective:** Verify aerial/drone image analysis for tree counting, canopy assessment, and farm advisory.
-
-**Test Data:**
-```
-Location: Kericho, Kenya
-Farm Type: Tea Plantation
-Land Size: 3 acres
-Image: Aerial view (WhatsApp Image 2026-06-05)
-Metadata: County=Kericho, landAcres=3, notes=Tea plantation
-```
-
-**API Response Status:** ✅ **SUCCESS (HTTP 200)**
-
-**Returned Values Verified:**
-- ✅ `total_tree_count` — Accurate tree detection from imagery
-- ✅ `tree_density_per_acre` — Calculated correctly per acre specification
-- ✅ `canopy_coverage_pct` — Percentage coverage determined
-- ✅ `tree_health` — Breakdown of healthy/needs_care/needs_replacement trees
-- ✅ `overlay_image_url` — Processed image with visualization overlay
-- ✅ `agronomic_recommendations` — Farm-specific advisory generated
-
-**Site Functionality Assessment:** ✅ **FULLY OPERATIONAL**
-
-| Feature | Status | Evidence |
-|---------|--------|----------|
-| Image Upload | ✅ Working | Drag-drop and file select functional |
-| Metadata Capture | ✅ Working | County, acres, location, notes captured correctly |
-| API Integration | ✅ Working | Request/response cycle completes successfully |
-| Data Accuracy | ✅ Working | Returned metrics appropriate for 3-acre plantation |
-| Error Handling | ✅ Working | Rate limiting and validation in place |
-| Performance | ✅ Working | Response time < 5s for image processing |
-
-**Conclusion:** The application successfully analyzes aerial imagery, returns correct assessment values, and provides actionable farm intelligence for Kenyan farmers.
-
----
-
-## �🔌 WeatherAI API Endpoints Used
+## 🔌 WeatherAI API Endpoints Used
 
 | Endpoint | Purpose |
 |----------|---------|
